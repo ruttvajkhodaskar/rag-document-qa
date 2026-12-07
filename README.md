@@ -6,6 +6,29 @@ Ask questions about your PDF documents and get answers grounded in their content
 
 **Results:** 95% retrieval hit rate · 85% fully correct answers · 5/5 correct refusals · 1.16 s median response time
 
+## Customer scenario
+
+**Problem:** A support or sales engineer has to answer customer questions from long
+policy and technical PDFs. They search by hand, and the answer is often on a
+different page than they expect. A wrong or unsourced answer costs trust.
+
+**What they do today:** Open the PDFs, search for keywords, read several pages,
+then write an answer from memory.
+
+**What this tool changes:** They type the question and get a short answer in about
+a second. Every answer shows the file name and page, so they can check it before
+they reply. If the answer is not in the documents, the tool says so instead of
+guessing (5 of 5 such test questions were correctly refused).
+
+**How I would roll it out for a customer:**
+1. Ingest their PDFs with `python ingest.py ./data`
+2. Run the Docker image in their environment, with their own API keys as secrets
+3. Run the evaluation script on 20 to 25 of their real questions
+4. Review the failures together, then adjust chunking or prompts
+
+*This is an example scenario. The results above come from a 25-question test on
+two public PDFs (an HR grievance policy and an RTI FAQ).*
+
 ![Screenshot](docs/screenshot.png)
 
 ---
@@ -72,7 +95,7 @@ Pinecone serverless index  ◄────────────────�
 You need free API keys from [Pinecone](https://www.pinecone.io/) and [Groq](https://console.groq.com/keys).
 
 ```bash
-git clone https://github.com/ruttvajrk/rag-document-qa.git
+git clone https://github.com/ruttvajkhodaskar/rag-document-qa.git
 cd rag-document-qa
 python -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
